@@ -1,0 +1,11 @@
+version = "98 9460845"
+
+[windows]
+file = "braah-windows-98.exe"
+size = 93633024
+sha256 = "cbe6555cda70e6c93ae4894ca8d2e8032ad0c7465e1efd77e0d8670ee0aebda9"
+
+[linux]
+file = "braah-linux-98"
+size = 98175640
+sha256 = "bbac27bd3ff019ce70df179b3224aed0b7af38f2693896c33e810d642889db60"

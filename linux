@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lädt Anderwild und startet es. Das Spiel richtet sich beim ersten Start selbst ein, ohne Root.
+set -e
+[ "$(uname -m)" = x86_64 ] || { echo "Anderwild only runs on 64-bit PCs (x86_64)."; exit 1; }
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+echo "Downloading Anderwild …"
+curl -fL --progress-bar -o "$dir/braah-setup" "https://laurln.github.io/braah/braah-linux-98"
+chmod +x "$dir/braah-setup"
+if [ -n "$1" ]; then "$dir/braah-setup" "braah://join/$1"; else "$dir/braah-setup"; fi
+echo "Done. You'll find Anderwild among your applications."
